@@ -175,6 +175,33 @@ sandbox's `tmp/` — that one is `system.ApplicationSupportDirectory .. "/../tmp
   `~/Library/Application Support/Corona Simulator/<SANDBOX>/Application Support/<book>_assets.json`,
   `…/Application Support/<book>/` and `…/tmp/downloadable_<book>.json` before testing `downloadAll`.
 
+## The store's GUI, element by element
+
+Each figure is a whole-window capture with numbered callouts and the legend beside it.
+
+| figure | what it labels |
+| --- | --- |
+| `docs/img/kwik5-library-elements.png` | filter bar, restore plate, book cell and cover, status line, the preview's own panel, the empty cells |
+| `docs/img/kwik5-filter-states.png` | the three filter states side by side: All / Downloaded / Not purchased |
+| `docs/img/kwik5-table-elements.png` | title, column headers, name column, value cells, actions |
+| `docs/img/kwik5-cutscene-elements.png` | the cut scene: scrim, spinner, loading text, the name plate from `textLabels.psd` |
+| `docs/img/kwik5-dialog-elements.png` | the store's purchase dialog: Close, thumbnail, state plates, the red update marker, `infoTxt` |
+| `docs/img/kwik5-textlabels-plates.png` | the two `textLabels.psd` plates the app actually reads |
+
+Two things those figures make visible, both fixed for this sample:
+
+- `textLabels.psd` is **only** read for `nameBookFree` / `nameBookOne`. The other nine plates are
+  library art: every page rasterises its own words (`library.psd`'s `restoreBtn`, `table/restore.png`,
+  `table/downloadAll.png`, `table/back.png`, `page_custscene/loadingTxt.png`).
+- the name plates are dark on white, so on the cut scene's near-black scrim they were invisible until
+  the page put a light chip behind them (`components/cutscene/page/cutscene.lua`).
+
+Both PSDs' words are rasterised without their plate padding (`padding_x`/`padding_y: 0` and
+`line_height: 1.0` in their layer lists), because the rasteriser shrinks a font until its wrapped
+block fits the box *minus* the padding: with the defaults the words came out at about 13 px inside
+56 px plates. `Scripts/cut_plates.py` is what cuts a PSD build into `assets/images/<page>/` at
+@1x/@2x/@4x.
+
 ## Screenshots
 
 `docs/img/` holds whole-window captures (not `kwik screenshot`):

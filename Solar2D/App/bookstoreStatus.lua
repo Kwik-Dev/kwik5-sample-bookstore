@@ -191,7 +191,9 @@ function M.reconcile(book)
         for name, meta in pairs(entry) do
           local slot = have[name]
           if type(slot) == "table" and type(meta) == "table" then
-            if slot.date ~= meta.date then slot.date = meta.date; changed = true end
+            -- fill the missing size only: copying `date` as well would erase a real
+            -- "a newer version is on the server" signal, which is what the update
+            -- marker on the thumbnail is for
             if slot.size ~= meta.size then slot.size = meta.size; changed = true end
           end
         end

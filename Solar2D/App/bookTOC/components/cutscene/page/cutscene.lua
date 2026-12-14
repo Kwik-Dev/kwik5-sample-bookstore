@@ -49,6 +49,10 @@ function _M:didShow(UI)
   local book = nav.pending
   if book then
     local key = (book == "bookOne") and "nameBookOne" or "nameBookFree"
+    -- `nameBookFree` / `nameBookOne` are dark on white (they were authored for the light
+    -- library page), so on this near-black scrim they need a light chip behind them
+    local chip = display.newRoundedRect(group, cx, cy - 60, 84, 24, 6)
+    chip:setFillColor(0.96, 0.94, 0.90, 0.95)
     plate(group, dir .. "textLabels/" .. key .. ".png", cx, cy - 60, 70, 14)
   end
 
