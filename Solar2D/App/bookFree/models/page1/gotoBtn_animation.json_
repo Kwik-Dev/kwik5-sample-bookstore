@@ -1,0 +1,106 @@
+[{
+  "controls": {
+    "resetAtEnd": false,
+    "duration": 3000,
+    "autoPlay": true,
+    "reverse": false,
+    "delay": 0,
+    "loop": 4
+  },
+  "to": {
+    "yScale": 1,
+    "xScale": 1,
+    "alpha": 1,
+    "rotation": 360
+  },
+  "breadcrumbs": {
+    "height": 30,
+    "time": 2000,
+    "color": [
+      1,
+      0,
+      1
+    ],
+    "dispose": true,
+    "interval": 300,
+    "shape": "",
+    "width": 30
+  },
+  "class": "Rotation",
+  "name": "rotation-gotoBtn",
+  "from": {
+    "y": 0,
+    "x": 0,
+    "rotation": 0,
+    "yScale": 1,
+    "alpha": 0,
+    "xScale": 1
+  },
+  "layerOptions": {
+    "referencePoint": "Center",
+    "deltaX": 0,
+    "deltaY": 0
+  },
+  "audio": {
+    "loop": 1,
+    "name": "",
+    "volume": 5,
+    "channel": 1,
+    "fadeIn": false,
+    "repeatable": false
+  }
+},
+{
+  "controls": {
+    "resetAtEnd": false,
+    "duration": 2000,
+    "autoPlay": true,
+    "reverse": false,
+    "delay": 0,
+    "loop": 4
+  },
+  "to": {
+    "y": 100,
+    "x": 100,
+    "yScale": 1,
+    "xScale": 1,
+    "alpha": 1,
+    "rotation": 0
+  },
+  "breadcrumbs": {
+    "height": 30,
+    "time": 2000,
+    "color": [
+      1,
+      0,
+      1
+    ],
+    "dispose": true,
+    "interval": 300,
+    "shape": "",
+    "width": 30
+  },
+  "class": "Linear",
+  "name": "linear-gotoBtn",
+  "from": {
+    "y": 0,
+    "x": 0,
+    "rotation": 0,
+    "yScale": 1,
+    "alpha": 0,
+    "xScale": 1
+  },
+  "layerOptions": {
+    "referencePoint": "Center",
+    "deltaX": 0,
+    "deltaY": 0
+  },
+  "audio": {
+    "loop": 1,
+    "name": "",
+    "volume": 5,
+    "channel": 1,
+    "fadeIn": false,
+    "repeatable": false
+  }
+}]

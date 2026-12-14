@@ -1,6 +1,8 @@
 local env = require("env")
-env.book   = "book"
-env.page = "landscape"
+-- The bookstore sample starts on the TOC book's library page; bookFree and
+-- bookOne are the books it lists (see App/bookstore.lua).
+env.book   = "bookTOC"
+env.page = "library"
 env.lang   = ""
 --
 env.restore = false
@@ -19,8 +21,10 @@ if env.mode == "development" or env.mode == "debug" then
     position = {x = 0, y = 0},
     gotoLastBook = false,
     unitTest = false,
-    httpServer = false,
-    scale      = 1,
+    -- lets the CLI talk to the running window (screenshot, record, interact);
+    -- development builds only, never production
+    httpServer = true,
+    scale      = 2,
     showPageName = true,
     turnOffNativeVideo = true
   }

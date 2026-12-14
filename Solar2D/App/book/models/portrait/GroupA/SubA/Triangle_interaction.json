@@ -1,1 +1,0 @@
-{"type":[],"name":"GroupA/SubA/Triangle","properties":{"type":"","eventType":"tap","target":"GroupA/SubA/Triangle","mask":"NIL","over":"NIL","btaps":1},"layer":"GroupA/SubA/Triangle","actions":{"onTap":"playAnim"},"class":"button"}

@@ -1,0 +1,47 @@
+[
+  {
+    "types": [
+      "button",
+      "animation"
+    ],
+    "events": null,
+    "weight": 4,
+    "bg": {}
+  },
+  {
+    "types": [
+      "button",
+      "animation"
+    ],
+    "events": null,
+    "weight": 3,
+    "gotoPreviousBook": {}
+  },
+  {
+    "types": [
+      "button",
+      "animation"
+    ],
+    "events": null,
+    "weight": 2,
+    "gotoNextBook": {}
+  },
+  {
+    "types": [
+      "button",
+      "animation"
+    ],
+    "events": null,
+    "weight": 1,
+    "gotoTitle": {}
+  },
+  {
+    "types": [
+      "button",
+      "animation"
+    ],
+    "events": null,
+    "weight": 0,
+    "gotoTOC": {}
+  }
+]

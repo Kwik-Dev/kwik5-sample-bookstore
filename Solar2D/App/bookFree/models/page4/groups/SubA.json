@@ -1,0 +1,10 @@
+{
+  "name"  : "SubA",
+  "layers":["GroupA.SubA.Triangle"],
+  "children":[],
+  "alpha" : null,
+  "xScale" : null,
+  "yScale" : null,
+  "rotation" : null,
+  "isLuaTable" : null
+}

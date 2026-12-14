@@ -15,7 +15,7 @@
 #   Photoshop/<book>/_sprites/<character>.png    keyed character sprites
 #   Solar2D/App/<book>/…                         emitted, installed app
 
-book: book
+book: bookTOC
 
 # Render contract. `canvas` is the safe area every page composes into; `bg` is
 # the overscan background plate (wider than the canvas so a camera move can pan).

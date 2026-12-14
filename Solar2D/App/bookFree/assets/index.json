@@ -1,0 +1,13 @@
+[
+	{"name":"", "path":"audios/short/ballsCollide.mp3"},
+  {"name":"", "path":"audios/long/Gentle-Rain.mp3"},
+  {"name":"", "path":"audios/long/Tranquility.mp3"},
+  {"name":"", "path":"audios/sync/page01_Text1.mp3"},
+	{"name":"", "path":"audios/sync/page01_Text1.txt"},
+	{"name":"", "path":"audios/sync/page02_Text1.mp3"},
+	{"name":"", "path":"audios/sync/page02_Text1.txt"},
+	{"name":"", "path":"particles/kaboom_393.json"},
+	{"name":"", "path":"particles/kaboom_393.png"},
+	{"name":"", "path":"sprites/butflysprite.png"},
+	{"name":"", "path":"videos/kwikplanet.mp4"}
+]

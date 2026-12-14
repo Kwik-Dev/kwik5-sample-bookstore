@@ -1,0 +1,55 @@
+[{
+  "controls": {
+    "resetAtEnd": false,
+    "duration": 1000,
+    "autoPlay": true,
+    "reverse": false,
+    "delay": 0,
+    "loop": 1
+  },
+  "actions": {"onComplete":"animation.end"},
+  "to": {
+    "y": 400,
+    "x": 100,
+    "rotation": 90,
+    "yScale": 1.5,
+    "alpha": 1,
+    "xScale": 1.5
+  },
+  "breadcrumbs": {
+    "height": 30,
+    "time": 2000,
+    "color": [
+      1,
+      0,
+      1
+    ],
+    "dispose": true,
+    "interval": 300,
+    "shape": "",
+    "width": 30
+  },
+  "class": "Linear",
+  "name": "linear",
+  "from": {
+    "y": 0,
+    "x": 0,
+    "rotation": 0,
+    "yScale": 1,
+    "alpha": 0,
+    "xScale": 1
+  },
+  "layerOptions": {
+    "referencePoint": "Center",
+    "deltaX": 0,
+    "deltaY": 0
+  },
+  "audio": {
+    "loop": 1,
+    "name": "",
+    "volume": 5,
+    "channel": 1,
+    "fadeIn": false,
+    "repeatable": false
+  }
+}]

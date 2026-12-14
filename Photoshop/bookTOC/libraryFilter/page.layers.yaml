@@ -1,0 +1,70 @@
+canvas:
+  width: 1920
+  height: 1280
+  scale: 0.25
+
+# The library's filter bar: All / Downloaded / Not purchased, plus one accent
+# plate the page adapter slides under the active label.
+#
+# It lives in the library page's top strip, right of the preview's editor panel
+# (which covers the first ~350 PSD px) and left of `restoreBtn` (1599..1832), so
+# it never overlaps either. PSD pixels are 4x the 480x320 design space, so the
+# bar is 180x22 content px and each label is about 8 content px tall — the same
+# weight as the library's other labels (`restoreBtn` is 56 PSD px high).
+#
+# `padding_x`/`padding_y` are 0 and `line_height` is 1.0 here on purpose: the
+# rasteriser shrinks a font until its wrapped block fits the box *minus* the
+# padding, and with the defaults (30/14 px, 1.25) a 48 px plate fits only a
+# 10 px font — 2.5 content px, i.e. unreadable.
+layers:
+  - name: filterBar
+    x: 720
+    y: 66
+    width: 720
+    height: 88
+    color: "#eef1f5"
+
+  # the accent plate under the active label — the page adapter moves it, so its
+  # x here is only the initial position (under "All")
+  - name: filterOn
+    x: 435
+    y: 102
+    width: 120
+    height: 8
+    color: "#2f6fed"
+
+  - name: filterAll
+    x: 435
+    y: 62
+    width: 130
+    height: 48
+    text: "All"
+    font_size: 34
+    text_color: "#101010"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
+
+  - name: filterDownloaded
+    x: 605
+    y: 62
+    width: 220
+    height: 48
+    text: "Downloaded"
+    font_size: 34
+    text_color: "#101010"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
+
+  - name: filterNotPurchased
+    x: 875
+    y: 62
+    width: 320
+    height: 48
+    text: "Not purchased"
+    font_size: 34
+    text_color: "#101010"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0

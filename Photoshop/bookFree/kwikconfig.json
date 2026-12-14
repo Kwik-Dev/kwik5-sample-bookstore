@@ -1,0 +1,10 @@
+{
+  "name":"book free",
+  "output":"../../../Solar2D/App/bookFree",
+  "pages":[
+    {"psd":"page01.psd", "name":"page01"},
+    {"psd":"page02.psd", "name":"page02"}
+  ],
+  "ignored":[],
+  "thumnail":{"width":200, "height":150}
+}

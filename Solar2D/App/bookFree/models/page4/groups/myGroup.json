@@ -1,0 +1,10 @@
+{
+  "name"  : "myGroup",
+  "layers":["copyright", "star"],
+  "children":[],
+  "alpha" : null,
+  "xScale" : null,
+  "yScale" : null,
+  "rotation" : null,
+  "isLuaTable" : null
+}

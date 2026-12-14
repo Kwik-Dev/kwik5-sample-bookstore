@@ -1,0 +1,104 @@
+canvas:
+  width: 1920
+  height: 1280
+  scale: 0.25
+
+layers:
+  - name: labelRestore
+    x: 300
+    y: 120
+    width: 232
+    height: 56
+    text: "Restore"
+    font_size: 40
+    text_color: "#101010"
+
+  - name: labelDownloadAll
+    x: 620
+    y: 120
+    width: 300
+    height: 56
+    text: "Download all"
+    font_size: 40
+    text_color: "#101010"
+
+  - name: labelBack
+    x: 300
+    y: 220
+    width: 200
+    height: 50
+    text: "< Library"
+    font_size: 34
+    text_color: "#101010"
+
+  - name: labelBuy
+    x: 300
+    y: 310
+    width: 142
+    height: 30
+    text: "Buy"
+    font_size: 22
+    text_color: "#101010"
+
+  - name: labelDownload
+    x: 520
+    y: 310
+    width: 164
+    height: 30
+    text: "Download"
+    font_size: 22
+    text_color: "#101010"
+
+  - name: labelSaved
+    x: 720
+    y: 310
+    width: 96
+    height: 30
+    text: "Read"
+    font_size: 22
+    text_color: "#101010"
+
+  - name: labelLibrary
+    x: 300
+    y: 400
+    width: 400
+    height: 60
+    text: "Library"
+    font_size: 44
+    text_color: "#101010"
+
+  - name: labelTable
+    x: 300
+    y: 490
+    width: 520
+    height: 60
+    text: "Bookstore table"
+    font_size: 44
+    text_color: "#101010"
+
+  - name: nameBookFree
+    x: 300
+    y: 580
+    width: 280
+    height: 56
+    text: "bookFree"
+    font_size: 40
+    text_color: "#101010"
+
+  - name: nameBookOne
+    x: 620
+    y: 580
+    width: 280
+    height: 56
+    text: "bookOne"
+    font_size: 40
+    text_color: "#101010"
+
+  - name: loadingTxt
+    x: 300
+    y: 670
+    width: 400
+    height: 56
+    text: "Loading…"
+    font_size: 40
+    text_color: "#101010"

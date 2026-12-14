@@ -1,0 +1,28 @@
+canvas:
+  width: 1920
+  height: 1280
+  scale: 0.25
+
+layers:
+  - name: scrim
+    x: 960
+    y: 640
+    width: 1920
+    height: 1280
+    color: "#101418"
+
+  - name: spinner
+    x: 960
+    y: 580
+    width: 200
+    height: 200
+    color: "#2a3038"
+
+  - name: loadingTxt
+    x: 960
+    y: 760
+    width: 900
+    height: 120
+    text: "Loading…"
+    font_size: 64
+    text_color: "#f2f2f2"
