@@ -77,11 +77,34 @@ npx wrangler r2 bucket lifecycle list bookshop-sandbox   # the automatic multipa
 
 ## 2. The secret
 
-One value, generated once, kept out of the repository:
+The value the Worker will verify against: one 64-character hex string, kept in a git-ignored file.
 
 ```bash
 openssl rand -hex 32 > .deploy-secret && chmod 600 .deploy-secret
 ```
+
+**Already have a secret?** Write it there instead — the file holds the *bare value*, with no key name in
+front of it:
+
+```bash
+printf '%s' 'YOUR-EXISTING-64-HEX-VALUE' > .deploy-secret
+```
+
+What the file contains (a fake value, one line, nothing else):
+
+```console
+$ cat .deploy-secret
+4f3a9c1e77b2d0a5c8e61f04d9b73a2c5e08f1d6b4a97c3e2f5d81b0a6c4e93f
+```
+
+That string **is** `AUTH_SECRET`. The filename means nothing to Cloudflare — it is only where this
+checkout keeps the value, so it can be pushed to the Worker (§4) and signed with again later. No `=`,
+no `AUTH_SECRET=`, just the value; adding a key name here is the usual first mistake.
+
+| file | contents | read by |
+| --- | --- | --- |
+| `.deploy-secret` | the bare 64-hex value | `wrangler secret put AUTH_SECRET` (§4), and `mint.mjs` for the deployed Worker |
+| `.dev.vars` | `AUTH_SECRET=<value>` — name **and** value | `wrangler dev` only |
 
 The **local** `.dev.vars` secret is a different value on purpose — a token minted from one answers
 401 at the other, which is the first thing to suspect when `wrangler dev` rejects what the deployed
@@ -90,6 +113,10 @@ Worker accepts. For local work:
 ```bash
 cp .dev.vars.example .dev.vars      # git-ignored; wrangler dev reports "Using secrets defined in .dev.vars"
 ```
+
+Neither file is read by the Worker at runtime: Cloudflare holds its own copy and injects
+`env.AUTH_SECRET`. Delete `.deploy-secret` and the deployed shop keeps working — you simply lose the
+ability to mint a token it accepts.
 
 ## 3. Upload the packed bookshop
 
