@@ -1,0 +1,35 @@
+name = "kwik-bookshop"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+
+# A paid bookshop: Cloudflare R2 buckets behind this Worker, which is the only thing that can read
+# them. A free, world-readable shop does not need any of this — serve BookServer/bookshop/ with
+# `python3 -m http.server 8080` and stop reading here.
+#
+# Two buckets, one per environment, named the way kwik/kwik-sandbox are:
+#   bookshop          production books
+#   bookshop-sandbox  the test bed, and anything not shipped yet
+#
+# The object key is the request path minus its leading slash, so a request for
+# /bookshop/bookOne/assets.json reads the object `bookshop/bookOne/assets.json`. That keeps the URL
+# the store builds (`url` + `<book><version>/`) independent of where the bytes live.
+#
+# NO lifecycle rule on either bucket, deliberately. A book that expires is a book a customer can no
+# longer download. Delete with scripts/wipe-bucket.sh, never a cron.
+[[r2_buckets]]
+binding = "BOOKS"
+bucket_name = "bookshop-sandbox"
+
+[vars]
+GATE_MODE = "strict"
+
+# `wrangler deploy --env production` ships the same Worker against the production bucket.
+[env.production]
+name = "kwik-bookshop"
+
+[[env.production.r2_buckets]]
+binding = "BOOKS"
+bucket_name = "bookshop"
+
+[env.production.vars]
+GATE_MODE = "strict"

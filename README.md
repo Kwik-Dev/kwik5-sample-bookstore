@@ -436,6 +436,14 @@ Caveats: these are local-MPS numbers. On a GPU host the delivery profile
 (`wan22-5b`, 1280×720, 97 frames, 30 steps) changes both the per-clip cost and
 the quality; measure once there before planning a schedule.
 
+## Selling books: a gated bookshop
+
+`cloudflare/` holds the server side of a paid bookshop: a Worker in front of private R2 buckets, with
+a per-book `Authorization` header, the 401/403/404/200 contract the store expects, and the upload and
+wipe scripts for the packed tree. A free bookshop needs none of it — serve `BookServer/bookshop/`
+with `python3 -m http.server 8080`. See [`cloudflare/README.md`](cloudflare/README.md) and the
+manual's *Advanced → Bookstore → Book Server → A private bookshop*.
+
 ## What this repository is
 
 The **skeleton** every new book starts from: `Solar2D/` config and build settings, the page tree wire
