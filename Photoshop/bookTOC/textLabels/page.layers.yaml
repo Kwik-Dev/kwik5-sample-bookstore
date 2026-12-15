@@ -10,6 +10,9 @@ layers:
     width: 232
     height: 56
     text: "Restore"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 40
     text_color: "#101010"
 
@@ -19,6 +22,9 @@ layers:
     width: 300
     height: 56
     text: "Download all"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 40
     text_color: "#101010"
 
@@ -28,6 +34,9 @@ layers:
     width: 200
     height: 50
     text: "< Library"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 34
     text_color: "#101010"
 
@@ -37,6 +46,9 @@ layers:
     width: 142
     height: 30
     text: "Buy"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 22
     text_color: "#101010"
 
@@ -46,6 +58,9 @@ layers:
     width: 164
     height: 30
     text: "Download"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 22
     text_color: "#101010"
 
@@ -55,6 +70,9 @@ layers:
     width: 96
     height: 30
     text: "Read"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 22
     text_color: "#101010"
 
@@ -64,6 +82,9 @@ layers:
     width: 400
     height: 60
     text: "Library"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 44
     text_color: "#101010"
 
@@ -73,6 +94,9 @@ layers:
     width: 520
     height: 60
     text: "Bookstore table"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 44
     text_color: "#101010"
 
@@ -82,6 +106,9 @@ layers:
     width: 280
     height: 56
     text: "bookFree"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 40
     text_color: "#101010"
 
@@ -91,6 +118,9 @@ layers:
     width: 280
     height: 56
     text: "bookOne"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 40
     text_color: "#101010"
 
@@ -100,5 +130,8 @@ layers:
     width: 400
     height: 56
     text: "Loading…"
+    padding_x: 0
+    padding_y: 0
+    line_height: 1.0
     font_size: 40
     text_color: "#101010"
