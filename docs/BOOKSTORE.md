@@ -158,8 +158,9 @@ GET /bookshop/bookOne/images/page1.zip  -> bookshop/bookOne/images/page1.zip
 Books are inventory, not artifacts — nothing from a book belongs in the render buckets (`kwik`,
 `kwik-sandbox`), whose `art/` objects expire after 30 days by design; neither bookshop bucket has a
 lifecycle rule. A Worker is the only way into a private bucket, and it is what checks the
-`Authorization` header the store sends for a gated book: `kwik5-cloud/bookshop-testbed` is a working
-one, with its own README for the 401/403/404/200 contract.
+`Authorization` header the store sends for a gated book: [`cloudflare/`](../cloudflare) in this
+repository is a working one — the Worker, the upload and wipe scripts, and the 401/403/404/200
+assertions — with its own README.
 
 ## Iterating on the plugin itself
 

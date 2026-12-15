@@ -1,0 +1,9 @@
+# Local only. Copy to `.dev.vars` (git-ignored) for `wrangler dev`.
+#
+# This value is NOT the one the deployed Worker holds, on purpose: a token minted with this secret
+# answers 401 at https://<worker>.<account>.workers.dev, and vice versa. Keeping them different is
+# what stops a dev token from being mistaken for a real one.
+#
+# Generate either with:  openssl rand -hex 32
+AUTH_SECRET=dev-only-not-a-production-secret
+GATE_MODE=strict

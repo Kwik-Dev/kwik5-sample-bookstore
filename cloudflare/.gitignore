@@ -1,0 +1,4 @@
+.dev.vars
+.deploy-secret
+.wrangler/
+node_modules/
