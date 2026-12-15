@@ -53,8 +53,17 @@ checkout, so `bookstoreFSM.lua` is effectively read-only here too.
   (`page = { "<name>" }` in the page model). The lifecycle hook is `destroy`, not `toDispose`.
 - `Solar2D/App/bookTOC/components/library/layers/*.lua` etc. — one file per PSD layer, with
   `layerProps` in **PSD pixels** (1920×1280); the content space is those numbers × 0.25 (480×320).
-- `BookServer/pack_assets.py` — writes `bookshop/<book>/{assets.json,images/*.zip,audios/*.zip,bg.png}`
-  without the Solar2D `compress_assets` app. Archives must be rooted at `<page>/`.
+- `BookServer/bookshop/` — what the store fetches: `bookshop/<book>/{assets.json,images/*.zip,
+  audios/*.zip,bg.png}`. It is written by the CLI, not by a project script:
+
+  ```bash
+  kwik script run pack_assets bookFree bookOne
+  python3 -m http.server 8080 --directory BookServer
+  ```
+
+  Archives must be rooted at `<page>/`, or the runtime cannot move them into
+  `Application Support/<book>/<asset>/`. This used to be `BookServer/pack_assets.py`, a copy of the
+  Solar2D `compress_assets` app's job; both are gone — `pack_assets` ships with the CLI (D19).
 
 ## The library filter and the scroll views
 
