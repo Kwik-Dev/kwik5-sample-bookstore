@@ -114,6 +114,35 @@ Worker accepts. For local work:
 cp .dev.vars.example .dev.vars      # git-ignored; wrangler dev reports "Using secrets defined in .dev.vars"
 ```
 
+### What `secret put` is actually asking for
+
+`wrangler secret put` takes the **name**, and asks for the value separately — its own help says so:
+
+```console
+$ npx wrangler secret put --help
+wrangler secret put <key>
+
+POSITIONALS
+  key  The variable name to be accessible in the Worker  [string] [required]
+```
+
+So the `AUTH_SECRET` in the command is the *key*, not the secret: it is the name the Worker reads as
+`env.AUTH_SECRET`. The value is supplied afterwards, one of two ways, and both set exactly the same
+thing:
+
+```bash
+npx wrangler secret put AUTH_SECRET                                        # paste it at the hidden prompt
+printf '%s' "$(cat .deploy-secret)" | npx wrangler secret put AUTH_SECRET   # or feed the file in
+```
+
+```
+? Enter a secret value: ********          ← hidden; this is where the 64 characters go
+✨ Success! Uploaded secret AUTH_SECRET
+```
+
+Nothing needs to exist beforehand for the name to work — no shell variable, no `AUTH_SECRET=` line
+anywhere. The name is only the argument; the value is only what you paste or pipe.
+
 Neither file is read by the Worker at runtime: Cloudflare holds its own copy and injects
 `env.AUTH_SECRET`. Delete `.deploy-secret` and the deployed shop keeps working — you simply lose the
 ability to mint a token it accepts.
