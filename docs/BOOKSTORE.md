@@ -161,6 +161,14 @@ lifecycle rule. A Worker is the only way into a private bucket, and it is what c
 `Authorization` header the store sends for a gated book: `kwik5-cloud/bookshop-testbed` is a working
 one, with its own README for the 401/403/404/200 contract.
 
+## Iterating on the plugin itself
+
+`Solar2D/lua_modules/kwiksher` may be a symlink to the plugin checkout, so the project runs the
+plugin's live `.lua` source instead of the installed bytecode: edit the plugin, reload the
+Simulator, no build step. While that symlink exists, `kwik install` / `kwik update` write into the
+checkout, i.e. over its source — remove the symlink (or restore the real directory) before
+installing. A bytecode tree kept beside it as `kwiksher.installed-<timestamp>` is what to restore.
+
 ## Downloads, and the state a download leaves behind
 
 `status.downloadAll()` walks the books through the store's own transitions
