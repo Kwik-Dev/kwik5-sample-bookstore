@@ -1,0 +1,46 @@
+{
+ "page": "/tmp/page.png",
+ "html": "bookstore.html",
+ "out": "bookstore.mp4",
+ "content_end": 17481,
+ "lang": "en",
+ "intro": {
+  "title": "Gating a paid book",
+  "sub": [
+   "kwik5-plugin #61: per-book url, headers and an auth hook",
+   "five pause/resume cycles, five repositories, two releases"
+  ],
+  "rule": true,
+  "meta": ["2026-12-15 11:37 → 15:33 JST", "goal mxo3dtah-e6t3sj"],
+  "tag": "Sources: goal ledger · session transcript · gh pr list · live Worker · surviving captures"
+ },
+ "beats": [
+  {"index": 0, "caption": "One handoff file, and a request for a Cloudflare test bed in the same breath."},
+  {"index": 2, "caption": "Both blockers were wrong: the Simulator and kwik were installed, just off PATH."},
+  {"index": 3, "caption": "Same window, six minutes apart: the record gained size, and update became saved."},
+  {"index": 5, "caption": "The phantom audio was three empty folders packed into 22-byte archives."},
+  {"index": 6, "caption": "Three decisions, one of them correcting my diagnosis: no tag, no Worker, fix the packer."},
+  {"index": 7, "caption": "The packer lives in the CLI, so the fix and its test went there, not into the plugin."},
+  {"index": 8, "caption": "A real HS256 gate appeared, and both books downloaded in a single pass."},
+  {"index": 9, "caption": "403 retried exactly once; 401 never — observed on the wire, not reasoned."},
+  {"index": 10, "caption": "Books got their own buckets, so nothing depends on art/ surviving its 30 days."},
+  {"index": 11, "caption": "One pass, two origins: 8 requests unauthenticated, 4 through the gate, 0 crossed."},
+  {"index": 12, "caption": "Then the plugin became a symlink: 278 source frames where bytecode showed ?."},
+  {"index": 13, "caption": "The one Lua error in that run was my probe's shortcut through the state machine."},
+  {"index": 14, "caption": "Push, PR, merge, tag — authorised at once, with the symlink still in the way."},
+  {"index": 16, "caption": "Two tags published real artifacts; both were cut from develop, so neither is main."},
+  {"index": 17, "caption": "Symlink out, tagged bytecode in: 0 source frames, and the fix's strings inside it."},
+  {"index": 18, "caption": "The manual had never used the word Cloudflare; the built page now carries it three times."},
+  {"index": 20, "caption": "Then the run was asked to account for itself — from sources, not memory."}
+ ],
+ "outro": {
+  "heading": "What landed, and what did not",
+  "rows": [
+   ["Shipped", "#63 on main, releases 20261215-0517/0626, CLI v0.2.8, Worker over a private bucket"],
+   ["Documented", "manual: A private bookshop, Where the bookshop lives — Cloudflare R2"],
+   ["Still open", "lua_modules/kwiksher is a symlink; any kwik install writes into plugin source"],
+   ["Still open", "both tags come from develop; /cloud/ answers 404; siteground #48 is bookkeeping"]
+  ],
+  "tag": "21 entries · 3 figures · 7 phases · every quote from a file, a log, an API response or the live Worker"
+ }
+}
