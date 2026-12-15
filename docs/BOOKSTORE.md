@@ -144,6 +144,23 @@ These are behaviour of the preview (the Kwik editor inside the Simulator), not o
 - The preview draws its own editor panel over the top-left of the page (a small file list and a
   green crosshair); it is not part of the page.
 
+## Where the bookshop lives
+
+`BookServer/bookshop/` in this repo is the same tree a deployment's bucket holds. In Kwik Cloud that
+is R2 `bookshop` (production) and `bookshop-sandbox` (the test bed), both private, and the object key
+is the request path minus its leading slash:
+
+```
+GET /bookshop/bookOne/assets.json       -> bookshop/bookOne/assets.json
+GET /bookshop/bookOne/images/page1.zip  -> bookshop/bookOne/images/page1.zip
+```
+
+Books are inventory, not artifacts — nothing from a book belongs in the render buckets (`kwik`,
+`kwik-sandbox`), whose `art/` objects expire after 30 days by design; neither bookshop bucket has a
+lifecycle rule. A Worker is the only way into a private bucket, and it is what checks the
+`Authorization` header the store sends for a gated book: `kwik5-cloud/bookshop-testbed` is a working
+one, with its own README for the 401/403/404/200 contract.
+
 ## Downloads, and the state a download leaves behind
 
 `status.downloadAll()` walks the books through the store's own transitions
