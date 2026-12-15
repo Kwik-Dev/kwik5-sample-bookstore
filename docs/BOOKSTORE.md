@@ -62,8 +62,9 @@ checkout, so `bookstoreFSM.lua` is effectively read-only here too.
   ```
 
   Archives must be rooted at `<page>/`, or the runtime cannot move them into
-  `Application Support/<book>/<asset>/`. This used to be `BookServer/pack_assets.py`, a copy of the
-  Solar2D `compress_assets` app's job; both are gone — `pack_assets` ships with the CLI (D19).
+  `Application Support/<book>/<asset>/`. There is no packer in this project: the template's
+  `BookServer/compress_assets` app and the stand-in script that replaced it are both gone, and
+  `pack_assets` ships with the CLI instead (D19 — one copy, never two).
 
 ## The library filter and the scroll views
 
