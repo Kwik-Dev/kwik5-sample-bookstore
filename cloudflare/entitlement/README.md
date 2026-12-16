@@ -16,7 +16,8 @@ GET  /health                 {ok, verifyMode, tokenTtl, apple, google}
 ## Run it locally, no store credentials
 
 ```bash
-npx wrangler kv namespace create GRANTS      # put the id in wrangler.toml (a 32-hex placeholder works for --local)
+# staging (and local): the top-level [[kv_namespaces]] in wrangler.toml
+npx wrangler kv namespace create GRANTS      # put the id there (a 32-hex placeholder is fine for --local)
 cp .dev.vars.example .dev.vars               # AUTH_SECRET must equal the gate's
 npx wrangler dev --ip 127.0.0.1 --port 8788 --local
 
@@ -32,6 +33,21 @@ node entitlement/scripts/proof.mjs
 never grant a live purchase. `VERIFY_MODE=live` verifies with Apple (`GET /inApps/v1/transactions/{id}`,
 JWT signed with the `.p8`) or Google (`purchases.products.get`, service account) and answers **501
 `verification_not_configured`** when a credential is missing — fail-closed, never a silent accept.
+
+## Two namespaces, not one — and wrangler will not remind you
+
+`wrangler deploy --env production` **does not inherit the top-level bindings.** The production
+namespace is declared separately, as `[[env.production.kv_namespaces]]`:
+
+```bash
+npx wrangler kv namespace create GRANTS       # staging / local → the top-level binding
+npx wrangler kv namespace create GRANTS_PROD  # production     → [[env.production.kv_namespaces]]
+```
+
+Both ids belong in `wrangler.toml`; the production block carries its own comment saying so. Getting
+this wrong has two shapes, and the quieter one is worse: no binding at all fails loudly on the first
+purchase, while a production Worker still bound to the *staging* namespace writes real grants into a
+namespace staging wipes — a customer's restore then finds nothing, and no test would have noticed.
 
 ## What is verified here, and what needs credentials
 

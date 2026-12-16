@@ -26,5 +26,18 @@ APPLE_BUNDLE_ID = "com.kwiksher.bookshop"
 APPLE_ENV = "sandbox"
 GOOGLE_PACKAGE_NAME = "com.kwiksher.bookshop"
 
+[[env.production.kv_namespaces]]
+# wrangler does NOT inherit bindings into an environment: without this block, `deploy --env
+# production` ships a Worker whose GRANTS binding is missing — or, worse, still pointing at the
+# staging namespace, so production grants would be written where production never reads them.
+#
+# This must be the id from `npx wrangler kv namespace create GRANTS_PROD`, not the one above.
+# Sharing one namespace between staging and production means `scripts/wipe-bucket.sh`-style tidying
+# on staging deletes customer grants, and a restore on production finds a key staging has already
+# cleared.
+binding = "GRANTS"
+# The staging namespace above is local/dev (and `--local` ignores both ids).
+id = "REPLACE_WITH_PRODUCTION_KV_NAMESPACE_ID"
+
 [env.production.vars]
 VERIFY_MODE = "live"

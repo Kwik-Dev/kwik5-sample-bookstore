@@ -1,6 +1,10 @@
 # Grants: the storage, and the same thing as SQL
 
-The service keeps three kinds of key in one KV namespace (`GRANTS`). This file is the migration: the
+The service keeps three kinds of key in one KV namespace (`GRANTS`) *per environment*: the local /
+staging namespace bound at the top level of `wrangler.toml`, and a separate production namespace bound
+by `[[env.production.kv_namespaces]]` — wrangler does not inherit a binding into an environment, so
+the production id is declared again there. This note describes the keys, which are the same in both;
+nothing here is shared between them. This file is the migration: the
 shape is small enough to read in one screen, and small enough that moving to D1 later is a
 translation rather than a redesign.
 
