@@ -215,3 +215,16 @@ work: `auth()` fetches a short-lived token from your own endpoint (one HTTP call
 `headers` carries a **static** token that does not expire — acceptable only when it is not a secret,
 i.e. when the bucket it unlocks holds nothing worth paying for. The `mint.mjs` here is for testing
 and for server-side minting, not for shipping inside an app.
+
+## The entitlement service (model C)
+
+`entitlement/` is a second Worker: it verifies a store transaction, keeps the grant in KV, and mints
+the short-lived HS256 token this Worker already checks. Run the whole chain locally with nothing but
+node:
+
+```bash
+node entitlement/scripts/proof.mjs      # purchase → token → gate 200 → refund → refresh 403 → 401
+```
+
+Its README states what debug mode proves and what needs Apple/Google credentials. The design is the
+manual's *Store Purchases, Verified* (advanced/bookstore/paid_iap).

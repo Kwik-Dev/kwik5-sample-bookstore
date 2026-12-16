@@ -251,3 +251,20 @@ block fits the box *minus* the padding: with the defaults the words came out at 
 | `library-after-download.png` | the library after `downloadAll` fetched `bookFree`: `bookFree: saved  bookOne: buy` |
 | `table-baseline.png` | the table page: one row per book, the four store states as columns |
 | `table-scroll-before.png` / `-after.png` | the table's scroll view exercised with a temporary eight-row probe: the list at the top, then clamped at its end with the rows above the window hidden |
+
+## Store purchases, verified (model C)
+
+A paid book is only as private as the check that produced the buyer's token. This sample ships the
+optional half: `cloudflare/entitlement/` verifies an App Store / Play transaction once, keeps the
+grant, and mints a short-lived HS256 token that `cloudflare/` (the gate) checks.
+
+It is **off by default**. Set `model.entitlementURL` in `App/bookstore.lua` — `App/entitlement.lua`
+then POSTs each purchase's transaction, caches the token, and `bookOne.auth` returns it. Leave it nil
+and the sample is what it was: `BookServer/` under `python3 -m http.server`, no server-side logic at
+all. Identity is a per-install id, which the page says plainly is weaker than a login.
+
+```bash
+node cloudflare/entitlement/scripts/proof.mjs    # the whole chain, against local wrangler devs
+```
+
+Design and requirements: the manual's *Store Purchases, Verified* (advanced/bookstore/paid_iap).

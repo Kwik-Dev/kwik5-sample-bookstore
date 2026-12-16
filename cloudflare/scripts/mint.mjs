@@ -6,11 +6,14 @@
 //   node scripts/mint.mjs --expired             # exp in the past  -> expect 403 + one retry
 //   node scripts/mint.mjs --bad-signature       # wrong secret     -> expect 401, no retry
 //
-// The secret is read from $AUTH_SECRET, else .dev.vars.
+// The secret is read from $AUTH_SECRET, else .dev.vars. The token *format* comes from
+// shared/token.mjs, which the entitlement service uses too: two minters that agree on the bytes
+// but not on the claims is exactly the bug this file exists to prevent.
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { claimsFor, mintToken } from "../../shared/token.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -38,19 +41,13 @@ if (!secret) {
 
 const sub = opt("sub", "bookOne");
 const ttl = Number(opt("ttl", "3600"));
-const now = Math.floor(Date.now() / 1000);
-
-const b64url = (buf) => Buffer.from(buf).toString("base64url");
-const header = b64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
-const payload = b64url(
-  JSON.stringify({
-    sub,
-    iat: now,
-    exp: flag("expired") ? now - 60 : now + ttl,
-  }),
-);
-const signingInput = `${header}.${payload}`;
+const claims = claimsFor({ sub, uid: opt("uid", "dev"), ttl });
+if (flag("expired")) claims.exp = claims.iat - 60;
 const key = flag("bad-signature") ? `${secret}-wrong` : secret;
-const sig = b64url(createHmac("sha256", key).update(signingInput).digest());
 
-process.stdout.write(`${signingInput}.${sig}\n`);
+const token = await mintToken({
+  secret: key,
+  claims,
+  sign: async (k, data) => new Uint8Array(createHmac("sha256", k).update(data).digest()),
+});
+process.stdout.write(`${token}\n`);

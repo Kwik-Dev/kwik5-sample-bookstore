@@ -1,0 +1,60 @@
+# The entitlement service (model C). Its own Worker, its own secrets; the gate in ../ keeps the
+# 401/403/404/200 contract and never sees a store credential.
+#
+#   npx wrangler kv namespace create GRANTS      # then put the id below
+#   npx wrangler secret put AUTH_SECRET          # MUST equal the gate's AUTH_SECRET
+#   npx wrangler dev --port 8788                 # debug mode, no store credentials needed
+name = "bookshop-entitlement"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+observability = { enabled = true }
+
+[[kv_namespaces]]
+binding = "GRANTS"
+id = "00000000000000000000000000000000"
+
+[vars]
+# debug accepts the Simulator's synthetic transactions and refuses a real receipt; live verifies
+# with the store and is fail-closed when a credential is missing.
+VERIFY_MODE = "debug"
+# Sized to the largest download, not the smallest: a 403 mid-download costs one refresh + retry, so
+# shorter is stronger (a refund takes effect when the token stops being renewed).
+TOKEN_TTL = "14400"
+# DEBUG_RECEIPT_PREFIX is not set anywhere: debug mode reads it with a documented default of
+# "debug", and live mode never reads it. A var that only one branch uses, declared at the top
+# level, is what makes wrangler warn that production "forgot" it.
+PRODUCTS = "bookOne"
+APPLE_BUNDLE_ID = "com.kwiksher.bookshop"
+APPLE_ENV = "sandbox"
+GOOGLE_PACKAGE_NAME = "com.kwiksher.bookshop"
+
+[[env.production.kv_namespaces]]
+# wrangler does NOT inherit bindings into an environment: without this block, `deploy --env
+# production` ships a Worker whose GRANTS binding is missing — or, worse, still pointing at the
+# staging namespace, so production grants would be written where production never reads them.
+#
+# This must be the id from `npx wrangler kv namespace create GRANTS_PROD`, not the one above.
+# Sharing one namespace between staging and production means `scripts/wipe-bucket.sh`-style tidying
+# on staging deletes customer grants, and a restore on production finds a key staging has already
+# cleared.
+binding = "GRANTS"
+# The staging namespace above is local/dev (and `--local` ignores both ids).
+id = "REPLACE_WITH_PRODUCTION_KV_NAMESPACE_ID"
+
+[env.production.vars]
+# The production environment is a second, complete configuration: `vars` is not inherited either,
+# and wrangler says so on every `deploy --env production`. Every value the service reads is here,
+# with the reason it exists — a production Worker missing one either refuses every purchase
+# (`APPLE_BUNDLE_ID`, `GOOGLE_PACKAGE_NAME` -> 501) or silently widens (`PRODUCTS` empty -> the
+# allow-list stops existing).
+VERIFY_MODE = "live"
+# The token's lifetime in seconds. This number *is* the revocation latency: a refund takes effect
+# when a token stops being renewed, so it is stated here rather than defaulted in code.
+TOKEN_TTL = "14400"
+# The product ids this service may ever grant. Empty refuses (503 products_not_configured) rather
+# than granting whatever a store happens to verify.
+PRODUCTS = "bookOne"
+APPLE_BUNDLE_ID = "com.kwiksher.bookshop"
+# "production" or "sandbox": a live deployment must choose, not inherit a default.
+APPLE_ENV = "production"
+GOOGLE_PACKAGE_NAME = "com.kwiksher.bookshop"
