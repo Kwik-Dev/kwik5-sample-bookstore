@@ -20,7 +20,9 @@ VERIFY_MODE = "debug"
 # Sized to the largest download, not the smallest: a 403 mid-download costs one refresh + retry, so
 # shorter is stronger (a refund takes effect when the token stops being renewed).
 TOKEN_TTL = "14400"
-DEBUG_RECEIPT_PREFIX = "debug"
+# DEBUG_RECEIPT_PREFIX is not set anywhere: debug mode reads it with a documented default of
+# "debug", and live mode never reads it. A var that only one branch uses, declared at the top
+# level, is what makes wrangler warn that production "forgot" it.
 PRODUCTS = "bookOne"
 APPLE_BUNDLE_ID = "com.kwiksher.bookshop"
 APPLE_ENV = "sandbox"
@@ -40,4 +42,19 @@ binding = "GRANTS"
 id = "REPLACE_WITH_PRODUCTION_KV_NAMESPACE_ID"
 
 [env.production.vars]
+# The production environment is a second, complete configuration: `vars` is not inherited either,
+# and wrangler says so on every `deploy --env production`. Every value the service reads is here,
+# with the reason it exists — a production Worker missing one either refuses every purchase
+# (`APPLE_BUNDLE_ID`, `GOOGLE_PACKAGE_NAME` -> 501) or silently widens (`PRODUCTS` empty -> the
+# allow-list stops existing).
 VERIFY_MODE = "live"
+# The token's lifetime in seconds. This number *is* the revocation latency: a refund takes effect
+# when a token stops being renewed, so it is stated here rather than defaulted in code.
+TOKEN_TTL = "14400"
+# The product ids this service may ever grant. Empty refuses (503 products_not_configured) rather
+# than granting whatever a store happens to verify.
+PRODUCTS = "bookOne"
+APPLE_BUNDLE_ID = "com.kwiksher.bookshop"
+# "production" or "sandbox": a live deployment must choose, not inherit a default.
+APPLE_ENV = "production"
+GOOGLE_PACKAGE_NAME = "com.kwiksher.bookshop"

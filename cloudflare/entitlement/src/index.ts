@@ -58,10 +58,43 @@ async function hmac(secret: string, data: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await crypto.subtle.sign("HMAC", key, data));
 }
 
+const TTL_MIN = 60;
+const TTL_MAX = 60 * 60 * 24 * 30;
+
+/** The token lifetime, or the reason it cannot be used. Never a silent default: TTL is revocation latency. */
+function tokenTtl(env: Env): { ttl: number } | { problem: string } {
+  if (!env.TOKEN_TTL) return { problem: "TOKEN_TTL is not set: the token lifetime is the revocation latency and must be stated" };
+  const ttl = Number(env.TOKEN_TTL);
+  if (!Number.isFinite(ttl) || !Number.isInteger(ttl) || ttl < TTL_MIN || ttl > TTL_MAX) {
+    return { problem: `TOKEN_TTL=${env.TOKEN_TTL} is out of range (${TTL_MIN}..${TTL_MAX} seconds)` };
+  }
+  return { ttl };
+}
+
+/** The product allow-list. Empty is a configuration error, not a wildcard. */
+function products(env: Env): string[] {
+  return (env.PRODUCTS || "").split(",").map((s) => s.trim()).filter(Boolean);
+}
+
+/** Every configuration problem /health reports, and every one that refuses a purchase. */
+function problems(env: Env): string[] {
+  const out: string[] = [];
+  if (!env.AUTH_SECRET) out.push("AUTH_SECRET is not set: no token can be minted");
+  const ttl = tokenTtl(env);
+  if ("problem" in ttl) out.push(ttl.problem);
+  if (!products(env).length) out.push("PRODUCTS is empty: refusing to grant anything");
+  if (!debugMode(env)) {
+    if (!env.APPLE_BUNDLE_ID) out.push("APPLE_BUNDLE_ID is not set: Apple verification answers 501");
+    if (!env.GOOGLE_PACKAGE_NAME) out.push("GOOGLE_PACKAGE_NAME is not set: Play verification answers 501");
+  }
+  return out;
+}
+
 async function issue(env: Env, uid: string, books: string[]): Promise<{ token: string; expiresAt: number }> {
   if (!env.AUTH_SECRET) throw new Error("AUTH_SECRET is not set: refusing to mint an unverifiable token");
-  const ttl = Number(env.TOKEN_TTL || 14_400);
-  const claims = claimsFor({ sub: books[0], uid, ttl });
+  const ttl = tokenTtl(env);
+  if ("problem" in ttl) throw new Error(ttl.problem);
+  const claims = claimsFor({ sub: books[0], uid, ttl: ttl.ttl });
   const token = await mintToken({ secret: env.AUTH_SECRET, claims, sign: hmac });
   return { token, expiresAt: claims.exp };
 }
@@ -101,8 +134,13 @@ async function postEntitlement(req: Request, env: Env): Promise<Response> {
   if (!user || !productId || !identifier || !["apple", "google"].includes(platform)) {
     return json({ error: "bad_request", detail: "user, platform (apple|google), productId and identifier are required" }, 400);
   }
-  const allow = (env.PRODUCTS || "").split(",").map((s) => s.trim()).filter(Boolean);
-  if (allow.length && !allow.includes(productId)) return json({ error: "unknown_product" }, 404);
+  const allow = products(env);
+  if (!allow.length) {
+    return json({ error: "products_not_configured", detail: "PRODUCTS must list the product ids this service may grant" }, 503);
+  }
+  if (!allow.includes(productId)) return json({ error: "unknown_product" }, 404);
+  const ttl = tokenTtl(env);
+  if ("problem" in ttl) return json({ error: "token_ttl_not_configured", detail: ttl.problem }, 503);
 
   // Replay: the same transaction belongs to one subject. A grant for it under another name is a
   // 409, not a second entitlement (E2).
@@ -177,13 +215,16 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === "/health") {
+      const found = problems(env);
       return json({
-        ok: true,
+        ok: found.length === 0,
         verifyMode: debugMode(env) ? "debug" : "live",
-        tokenTtl: Number(env.TOKEN_TTL || 14_400),
+        tokenTtl: tokenTtl(env),
+        products: products(env),
         apple: appleConfigured(appleConfig(env)),
         google: googleConfigured(googleConfig(env)),
-      });
+        problems: found,
+      }, found.length === 0 ? 200 : 503);
     }
     if (url.pathname === "/entitlement" && req.method === "POST") return postEntitlement(req, env);
     if (url.pathname === "/entitlement" && req.method === "GET") return getEntitlement(url, env);

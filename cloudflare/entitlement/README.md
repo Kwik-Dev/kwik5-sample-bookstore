@@ -49,6 +49,35 @@ this wrong has two shapes, and the quieter one is worse: no binding at all fails
 purchase, while a production Worker still bound to the *staging* namespace writes real grants into a
 namespace staging wipes — a customer's restore then finds nothing, and no test would have noticed.
 
+## The production environment is a second, complete configuration
+
+`vars` is not inherited any more than bindings are, and wrangler warns about it on every
+`deploy --env production`. All six values the service reads are stated in `[env.production.vars]`,
+each for a reason:
+
+| var | why production must state it |
+| --- | --- |
+| `VERIFY_MODE` | `live`; anything else verifies nothing |
+| `TOKEN_TTL` | the token lifetime **is** the revocation latency, so it is stated, not defaulted |
+| `PRODUCTS` | the allow-list; empty now refuses (`503 products_not_configured`) instead of granting whatever a store verifies |
+| `APPLE_BUNDLE_ID` | without it `appleConfigured()` is false and every Apple verification is `501` |
+| `APPLE_ENV` | `production` or `sandbox`; a live deployment chooses instead of inheriting a default |
+| `GOOGLE_PACKAGE_NAME` | without it every Play verification is `501` |
+
+`DEBUG_RECEIPT_PREFIX` is deliberately absent, and it is not declared at the top level either: the
+debug branch reads it with a documented default of `"debug"` and live mode never reads it, so the one
+var only a dev branch uses cannot make wrangler warn that production "forgot" it. `GET /health` reports every problem it can see — missing secret,
+missing or out-of-range TTL, empty allow-list, unconfigured store — and answers `503` while any
+remains, so an operator sees the configuration fault before blaming the store.
+
+```bash
+npx wrangler dev --ip 127.0.0.1 --port 8788 --local --var 'PRODUCTS: '
+node scripts/test-config.mjs --expect products_not_configured      # refuses, and says why
+
+npx wrangler dev --ip 127.0.0.1 --port 8788 --local
+node scripts/test-config.mjs --expect granted                      # listed product 200, bookFree 404
+```
+
 ## What is verified here, and what needs credentials
 
 | | debug | live |
