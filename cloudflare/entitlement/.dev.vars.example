@@ -1,0 +1,10 @@
+# Local only; never committed with values (this file is the committed shape).
+# Must equal the gate's AUTH_SECRET — the gate verifies what this service signs.
+AUTH_SECRET=dev-only-not-a-secret
+# debug: no store credentials at all. live: the four Apple values and/or the Google account.
+VERIFY_MODE=debug
+TOKEN_TTL=14400
+# APPLE_ISSUER_ID=
+# APPLE_KEY_ID=
+# APPLE_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\n…\n-----END PRIVATE KEY-----
+# GOOGLE_SERVICE_ACCOUNT_JSON={"type":"service_account",…}

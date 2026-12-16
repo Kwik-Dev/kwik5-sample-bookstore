@@ -1,0 +1,30 @@
+# The entitlement service (model C). Its own Worker, its own secrets; the gate in ../ keeps the
+# 401/403/404/200 contract and never sees a store credential.
+#
+#   npx wrangler kv namespace create GRANTS      # then put the id below
+#   npx wrangler secret put AUTH_SECRET          # MUST equal the gate's AUTH_SECRET
+#   npx wrangler dev --port 8788                 # debug mode, no store credentials needed
+name = "bookshop-entitlement"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+observability = { enabled = true }
+
+[[kv_namespaces]]
+binding = "GRANTS"
+id = "00000000000000000000000000000000"
+
+[vars]
+# debug accepts the Simulator's synthetic transactions and refuses a real receipt; live verifies
+# with the store and is fail-closed when a credential is missing.
+VERIFY_MODE = "debug"
+# Sized to the largest download, not the smallest: a 403 mid-download costs one refresh + retry, so
+# shorter is stronger (a refund takes effect when the token stops being renewed).
+TOKEN_TTL = "14400"
+DEBUG_RECEIPT_PREFIX = "debug"
+PRODUCTS = "bookOne"
+APPLE_BUNDLE_ID = "com.kwiksher.bookshop"
+APPLE_ENV = "sandbox"
+GOOGLE_PACKAGE_NAME = "com.kwiksher.bookshop"
+
+[env.production.vars]
+VERIFY_MODE = "live"

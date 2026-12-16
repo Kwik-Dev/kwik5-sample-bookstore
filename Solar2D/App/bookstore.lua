@@ -65,6 +65,18 @@ model.titles = { en = "Library", [""] = "Library" }
 model.gotoSceneEffect = "slideRight"
 model.showOverlayEffect = "slideBottom"
 
+-- Model C, off by default (docs/BOOKSTORE.md, and the manual's advanced/bookstore/paid_iap).
+-- Set this to the entitlement service and a paid book is fetched with the token it mints; leave it
+-- nil and the sample is what it always was — BookServer/ served by python3, books world-readable.
+model.entitlementURL = nil        -- e.g. "http://127.0.0.1:8788"
+local entitlement = require("App.entitlement")
+entitlement.init(model)
+if model.entitlementURL then
+  model.books.bookOne.auth = function(book)
+    return entitlement.authHeader(book)
+  end
+end
+
 --
 M.new = function()
   return pageCommand.newBookstore(model)
